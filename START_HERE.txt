@@ -1,0 +1,30 @@
+WANDERSTAY — START HERE
+
+1) Extract this ZIP.
+2) Open the extracted folder in VS Code.
+3) Create MySQL database using database/create_database.sql.
+4) Backend terminal:
+   cd backend
+   py -3.12 -m venv venv
+   .\venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   Copy-Item .env.example .env
+   (Edit .env and enter your actual MySQL password)
+   python manage.py makemigrations
+   python manage.py migrate
+   python manage.py createsuperuser
+   python manage.py seed_services
+   python manage.py runserver 8000
+
+5) A SECOND terminal:
+   cd frontend
+   npm install
+   npm run dev
+
+6) Open http://localhost:5173
+
+IMPORTANT:
+- Run Django with `python manage.py runserver 8000` from the backend folder.
+- Do not run `node server.js` or `python app.py`.
+- The API uses port 8000. Vite frontend uses port 5173.
+- Keep both terminals open while using the app.
