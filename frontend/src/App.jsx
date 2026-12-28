@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Link, useNavigate } from "react-router-do
 import { Compass, Menu, X, UserRound, CalendarDays, ShieldCheck } from "lucide-react";
 import api from "./api";
 import Home from "./pages/Home";
+import Login from "./pages/Login";
 import Auth from "./pages/Auth";
 import Bookings from "./pages/Bookings";
 import Admin from "./pages/Admin";
@@ -43,7 +44,7 @@ function Shell() {
     </header>
     <Routes>
       <Route path="/" element={<Home user={user}/>}/>
-      <Route path="/login" element={<Auth mode="login" onAuth={setUser}/>}/>
+      <Route path="/login" element={<Login onAuth={setUser}/>}/>
       <Route path="/register" element={<Auth mode="register" onAuth={setUser}/>}/>
       <Route path="/bookings" element={<Bookings user={user} authReady={authReady}/>}/>
       <Route path="/admin" element={!authReady ? <div className="page-wrap inner-page"><p>Loading account...</p></div> : user?.is_staff ? <Admin/> : <div className="page-wrap"><div className="empty-state">Admin access is available to staff accounts only.</div></div>}/>
